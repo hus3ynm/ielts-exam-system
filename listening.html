@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening Exam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --correct: #22c55e;
+            --incorrect: #ef4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.light-theme {
+            --dark: #f1f5f9;
+            --darker: #e2e8f0;
+            --card-bg: #ffffff;
+            --border: #cbd5e1;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .light-theme header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .light-theme .logo {
+            color: var(--dark);
+        }
+
+        .exam-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .timer {
+            background: rgba(239, 68, 68, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer i {
+            color: var(--danger);
+        }
+
+        .camera-feed-header {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+        }
+
+        .camera-feed-header video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .theme-toggle {
+            background: rgba(37, 99, 235, 0.15);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(37, 99, 235, 0.25);
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: calc(100vh - 180px);
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Exam Layout */
+        .exam-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Audio Player Section */
+        .audio-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .light-theme .audio-section {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .audio-player {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .light-theme .audio-player {
+            background: rgba(241, 245, 249, 0.7);
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .play-btn:hover:not(:disabled) {
+            background: var(--primary-light);
+        }
+
+        .play-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 4px;
+            margin-bottom: 10px;
+            cursor: default; /* Disable dragging */
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            width: 0%;
+        }
+
+        .audio-time {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .volume-icon {
+            color: var(--text-secondary);
+        }
+
+        .volume-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 5px;
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+
+        .instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .light-theme .instructions {
+            background: rgba(241, 245, 249, 0.5);
+        }
+
+        .audio-status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .status-not-started {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .status-playing {
+            background-color: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .status-finished {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        /* Questions Section */
+        .questions-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            overflow-y: auto;
+        }
+
+        .light-theme .questions-section {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.5);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .light-theme .option {
+            background: rgba(241, 245, 249, 0.5);
+        }
+
+        .option:hover {
+            background: rgba(37, 99, 235, 0.2);
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Form Completion */
+        .form-completion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-field label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .form-field input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text);
+        }
+
+        .light-theme .form-field input {
+            background: rgba(241, 245, 249, 0.7);
+            color: #1e293b;
+        }
+
+        /* Map Labeling */
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"><rect width="400" height="250" fill="%231e293b" stroke="%23334155" stroke-width="2"/><path d="M50,50 L150,80 L200,200 L80,180 Z" fill="%23334155" stroke="%233b82f6" stroke-width="2"/><path d="M250,70 L350,50 L320,200 L230,180 Z" fill="%23334155" stroke="%233b82f6" stroke-width="2"/></svg>');
+            background-size: cover;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .map-point {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+        }
+
+        .map-point.active {
+            background: var(--danger);
+        }
+
+        .map-label-input {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .map-label-input select {
+            padding: 8px;
+            border-radius: 6px;
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .light-theme .map-label-input select {
+            background: rgba(241, 245, 249, 0.7);
+            color: #1e293b;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(29, 78, 216, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:disabled {
+            background: rgba(148, 163, 184, 0.5);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text-secondary);
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 16px;
+            margin-top: 40px;
+        }
+
+        .light-theme footer {
+            background: rgba(255, 255, 255, 0.9);
+            color: #475569;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        /* Section Tabs */
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-tab {
+            padding: 12px 20px;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .light-theme .section-tab {
+            background: rgba(241, 245, 249, 0.7);
+        }
+
+        .section-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .light-theme .modal {
+            background: white;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .modal-text {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            background: rgba(148, 163, 184, 0.2);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.answered {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        .progress-dot.current {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.5);
+        }
+
+        .progress-dot:hover {
+            transform: scale(1.1);
+        }
+
+        /* Countdown Styles */
+        .countdown {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .exam-info {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .form-completion {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-indicator {
+                gap: 5px;
+            }
+            
+            .progress-dot {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>IELTS Exam Platform</span>
+            </div>
+            <div class="exam-info">
+                <div class="timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="exam-timer">30:00</span>
+                </div>
+                <div class="camera-feed-header">
+                    <video id="header-camera" autoplay muted></video>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="section-tabs">
+            <div class="section-tab active" data-section="1">Section 1</div>
+            <div class="section-tab" data-section="2">Section 2</div>
+            <div class="section-tab" data-section="3">Section 3</div>
+            <div class="section-tab" data-section="4">Section 4</div>
+        </div>
+        
+        <div class="exam-container">
+            <!-- Audio Section (Top) -->
+            <div class="audio-section">
+                <h3 class="section-title">
+                    <i class="fas fa-headphones"></i>
+                    Audio Player - Section 1
+                </h3>
+                
+                <div class="audio-player">
+                    <div class="countdown" id="countdown">
+                        Audio will start automatically in 60 seconds...
+                    </div>
+                    
+                    <div class="progress-container" id="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    
+                    <div class="audio-time">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                    
+                    <div class="volume-control">
+                        <i class="fas fa-volume-up volume-icon"></i>
+                        <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.01" value="1">
+                    </div>
+                    
+                    <div id="audio-status" class="audio-status status-not-started">
+                        <i class="fas fa-info-circle"></i> Audio is ready. It will start automatically in 1 minute.
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h4>Instructions:</h4>
+                    <p>You will listen to the audio recording ONLY ONCE. Answer the questions based on the information you hear. Write your answers in CAPITAL LETTERS.</p>
+                    <p><strong>Section 1:</strong> Conversation between a hotel receptionist and a guest making a reservation.</p>
+                </div>
+            </div>
+            
+            <!-- Questions Section (Bottom) -->
+            <div class="questions-section">
+                <h3 class="section-title">
+                    <i class="fas fa-question-circle"></i>
+                    Questions - Section 1
+                </h3>
+                
+                <div class="questions-list">
+                    <!-- Section 1 Questions (1-10) -->
+                    <div class="question" data-question-id="1">
+                        <div class="question-text">1. What is the caller's surname?</div>
+                        <div class="form-field">
+                            <input type="text" name="q1" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="2">
+                        <div class="question-text">2. What is the postcode?</div>
+                        <div class="form-field">
+                            <input type="text" name="q2" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="3">
+                        <div class="question-text">3. What is the contact phone number?</div>
+                        <div class="form-field">
+                            <input type="text" name="q3" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="4">
+                        <div class="question-text">4. How many people will attend the event?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="a"> A) 20
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="b"> B) 25
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="c"> C) 30
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="5">
+                        <div class="question-text">5. What type of room is required?</div>
+                        <div class="form-field">
+                            <input type="text" name="q5" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="6">
+                        <div class="question-text">6. Check-in date:</div>
+                        <div class="form-field">
+                            <input type="text" name="q6" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="7">
+                        <div class="question-text">7. Check-out date:</div>
+                        <div class="form-field">
+                            <input type="text" name="q7" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="8">
+                        <div class="question-text">8. Special requirement: vegetarian ________</div>
+                        <div class="form-field">
+                            <input type="text" name="q8" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="9">
+                        <div class="question-text">9. Payment will be made by:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q9" value="a"> A) Cash
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="b"> B) Credit card
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="c"> C) Bank transfer
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="10">
+                        <div class="question-text">10. Email address for confirmation:</div>
+                        <div class="form-field">
+                            <input type="text" name="q10" placeholder="Your answer...">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-secondary" id="prev-btn">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="btn" id="next-btn">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn" id="finish-btn" style="display: none;">
+                        <i class="fas fa-check-circle"></i> Finish Exam
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <!-- 40 circles for 40 questions -->
+            <!-- Will be populated dynamically with JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IELTS Exam Platform. All rights reserved. Secure exam environment.</p>
+            <p>IELTS is a registered trademark of Cambridge University ESOL, British Council and IDP Education Australia.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="confirmation-modal">
+        <div class="modal">
+            <h3 class="modal-title">Finish Exam</h3>
+            <p class="modal-text">Are you sure you want to finish the exam? This action cannot be undone. Your answers will be reviewed and your result will be calculated.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+                <button class="btn" id="modal-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const examTimer = document.getElementById('exam-timer');
+        const headerCamera = document.getElementById('header-camera');
+        const themeToggle = document.getElementById('theme-toggle');
+        const sectionTabs = document.querySelectorAll('.section-tab');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        
+        const confirmationModal = document.getElementById('confirmation-modal');
+        const modalCancel = document.getElementById('modal-cancel');
+        const modalConfirm = document.getElementById('modal-confirm');
+        const progressIndicator = document.querySelector('.progress-indicator');
+        const countdownEl = document.getElementById('countdown');
+        
+        // Audio player elements
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+        const volumeSlider = document.getElementById('volume-slider');
+        const audioStatus = document.getElementById('audio-status');
+
+        // Exam parameters
+        let examTime = 30 * 60; // 30 minutes
+        let currentSection = 1;
+        let cameraStream = null;
+        let answeredQuestions = new Set();
+        let totalQuestions = 40; // Total number of questions
+        
+        // Audio parameters
+        let audio = new Audio();
+        let isPlaying = false;
+        let audioFinished = false;
+        let countdownTimer = 60; // 60 seconds for auto-start
+        let countdownInterval = null;
+
+        // Initialize the app
+        function init() {
+            // Activate camera
+            startCamera();
+            
+            // Start timer
+            startTimer();
+            
+            // Security measures
+            enableSecurity();
+            
+            // Create progress indicator
+            createProgressIndicator();
+            
+            // Set up audio player
+            setupAudioPlayer();
+            
+            // Start auto-start countdown
+            startAutoPlayCountdown();
+            
+            // Event listeners
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            sectionTabs.forEach(tab => {
+                tab.addEventListener('click', () => switchSection(tab.dataset.section));
+            });
+            
+            prevBtn.addEventListener('click', goToPrevSection);
+            nextBtn.addEventListener('click', goToNextSection);
+            finishBtn.addEventListener('click', showConfirmationModal);
+            
+            modalCancel.addEventListener('click', hideConfirmationModal);
+            modalConfirm.addEventListener('click', submitExam);
+            
+            // Track answer changes
+            trackAnswerChanges();
+            
+            // Load first section
+            switchSection(1);
+        }
+        
+        // Start auto-start countdown
+        function startAutoPlayCountdown() {
+            countdownInterval = setInterval(() => {
+                countdownTimer--;
+                countdownEl.textContent = `Audio will start automatically in ${countdownTimer} seconds...`;
+                
+                if (countdownTimer <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownEl.style.display = 'none';
+                    playAudioAutomatically();
+                }
+            }, 1000);
+        }
+        
+        // Play audio automatically
+        function playAudioAutomatically() {
+            if (audioFinished) return;
+            
+            audio.play().then(() => {
+                isPlaying = true;
+                audioStatus.className = 'audio-status status-playing';
+                audioStatus.innerHTML = '<i class="fas fa-play-circle"></i> Audio is playing...';
+            }).catch(error => {
+                console.error("Audio did not start automatically:", error);
+                audioStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> Audio did not start automatically. Please start manually.';
+            });
+        }
+        
+        // Set up audio player
+        function setupAudioPlayer() {
+            // Sample audio file (in practice, a real audio file would be used)
+            audio.src = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+            audio.volume = 1;
+            
+            // Disallow progress bar clicking
+            progressContainer.style.cursor = 'default';
+            
+            // Audio events
+            audio.addEventListener('loadedmetadata', () => {
+                durationEl.textContent = formatTime(audio.duration);
+            });
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                const duration = audio.duration;
+                const progressPercent = (currentTime / duration) * 100;
+                
+                progressBar.style.width = `${progressPercent}%`;
+                currentTimeEl.textContent = formatTime(currentTime);
+                
+                // When audio finishes
+                if (currentTime >= duration && duration > 0) {
+                    audioFinished = true;
+                    isPlaying = false;
+                    
+                    // Update status
+                    audioStatus.className = 'audio-status status-finished';
+                    audioStatus.innerHTML = '<i class="fas fa-check-circle"></i> Audio finished. You can only listen once.';
+                }
+            });
+            
+            audio.addEventListener('ended', () => {
+                isPlaying = false;
+                audioFinished = true;
+                
+                // Update status
+                audioStatus.className = 'audio-status status-finished';
+                audioStatus.innerHTML = '<i class="fas fa-check-circle"></i> Audio finished. You can only listen once.';
+            });
+            
+            // Volume slider
+            volumeSlider.addEventListener('input', () => {
+                audio.volume = volumeSlider.value;
+            });
+        }
+        
+        // Format time
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        // Create progress indicator
+        function createProgressIndicator() {
+            for (let i = 1; i <= totalQuestions; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                dot.textContent = i;
+                dot.dataset.questionId = i;
+                
+                dot.addEventListener('click', () => {
+                    scrollToQuestion(i);
+                });
+                
+                progressIndicator.appendChild(dot);
+            }
+        }
+        
+        // Scroll page to specific question
+        function scrollToQuestion(questionId) {
+            const questionElement = document.querySelector(`[data-question-id="${questionId}"]`);
+            if (questionElement) {
+                questionElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Highlight current question
+                document.querySelectorAll('.progress-dot').forEach(dot => {
+                    dot.classList.remove('current');
+                });
+                document.querySelector(`.progress-dot[data-question-id="${questionId}"]`).classList.add('current');
+            }
+        }
+        
+        // Track answer changes
+        function trackAnswerChanges() {
+            // Radio buttons
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const questionId = e.target.closest('.question').dataset.questionId;
+                    answeredQuestions.add(parseInt(questionId));
+                    updateProgressIndicator();
+                });
+            });
+            
+            // Checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const questionId = e.target.closest('.question').dataset.questionId;
+                    const anyChecked = Array.from(e.target.closest('.question').querySelectorAll('input[type="checkbox"]')).some(cb => cb.checked);
+                    
+                    if (anyChecked) {
+                        answeredQuestions.add(parseInt(questionId));
+                    } else {
+                        answeredQuestions.delete(parseInt(questionId));
+                    }
+                    
+                    updateProgressIndicator();
+                });
+            });
+            
+            // Text inputs
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const questionId = e.target.closest('.question').dataset.questionId;
+                    
+                    if (e.target.value.trim() !== '') {
+                        answeredQuestions.add(parseInt(questionId));
+                    } else {
+                        answeredQuestions.delete(parseInt(questionId));
+                    }
+                    
+                    updateProgressIndicator();
+                });
+            });
+        }
+        
+        // Update progress indicator
+        function updateProgressIndicator() {
+            document.querySelectorAll('.progress-dot').forEach(dot => {
+                const questionId = parseInt(dot.dataset.questionId);
+                
+                if (answeredQuestions.has(questionId)) {
+                    dot.classList.add('answered');
+                } else {
+                    dot.classList.remove('answered');
+                }
+            });
+            
+            // Enable finish button if all questions are answered
+            if (answeredQuestions.size >= totalQuestions) {
+                finishBtn.disabled = false;
+            }
+        }
+        
+        // Activate camera
+        async function startCamera() {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        facingMode: 'user',
+                        width: { ideal: 320 },
+                        height: { ideal: 240 }
+                    }, 
+                    audio: false 
+                });
+                
+                headerCamera.srcObject = cameraStream;
+            } catch (err) {
+                console.error('Camera error:', err);
+            }
+        }
+        
+        // Timer
+        function startTimer() {
+            const timerInterval = setInterval(() => {
+                examTime--;
+                
+                if (examTime <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                    return;
+                }
+                
+                const minutes = Math.floor(examTime / 60);
+                const seconds = examTime % 60;
+                
+                examTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Enable finish button when 1 minute remains
+                if (examTime <= 60) {
+                    finishBtn.disabled = false;
+                }
+                
+                // Timer turns red when 5 minutes remain
+                if (examTime <= 300) {
+                    examTimer.style.color = '#ef4444';
+                }
+            }, 1000);
+        }
+        
+        // Toggle theme
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            themeToggle.innerHTML = isLight ? 
+                '<i class="fas fa-moon"></i>' : 
+                '<i class="fas fa-sun"></i>';
+        }
+        
+        // Switch section
+        function switchSection(sectionNumber) {
+            currentSection = parseInt(sectionNumber);
+            
+            // Update active tab
+            sectionTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.section === sectionNumber) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Update navigation buttons
+            prevBtn.style.visibility = currentSection === 1 ? 'hidden' : 'visible';
+            nextBtn.style.visibility = currentSection === 4 ? 'hidden' : 'visible';
+            finishBtn.style.display = currentSection === 4 ? 'inline-flex' : 'none';
+            
+            // Update audio and questions
+            updateSectionContent(currentSection);
+        }
+        
+        // Update section content
+        function updateSectionContent(section) {
+            const audioTitle = document.querySelector('.audio-section .section-title');
+            const instructions = document.querySelector('.instructions');
+            const questionsTitle = document.querySelector('.questions-section .section-title');
+            const questionsList = document.querySelector('.questions-list');
+            
+            audioTitle.innerHTML = `<i class="fas fa-headphones"></i> Audio Player - Section ${section}`;
+            questionsTitle.innerHTML = `<i class="fas fa-question-circle"></i> Questions - Section ${section}`;
+            
+            // Update instructions
+            let sectionDescription = '';
+            switch(section) {
+                case 1:
+                    sectionDescription = '<p><strong>Section 1:</strong> Conversation between a hotel receptionist and a guest making a reservation.</p>';
+                    break;
+                case 2:
+                    sectionDescription = '<p><strong>Section 2:</strong> Information about a new library opening and its services.</p>';
+                    break;
+                case 3:
+                    sectionDescription = '<p><strong>Section 3:</strong> Discussion between students about a university project.</p>';
+                    break;
+                case 4:
+                    sectionDescription = '<p><strong>Section 4:</strong> University lecture on animal migration patterns.</p>';
+                    break;
+            }
+            
+            instructions.innerHTML = `
+                <h4>Instructions:</h4>
+                <p>You will listen to the audio recording ONLY ONCE. Answer the questions based on the information you hear. Write your answers in CAPITAL LETTERS.</p>
+                ${sectionDescription}
+            `;
+            
+            // Update questions based on section
+            questionsList.innerHTML = generateQuestionsForSection(section);
+            
+            // Reattach event listeners to new inputs
+            trackAnswerChanges();
+        }
+        
+        // Generate questions for each section
+        function generateQuestionsForSection(section) {
+            let html = '';
+            
+            switch(section) {
+                case 1:
+                    // Section 1 Questions (1-10)
+                    html = `
+                        <div class="question" data-question-id="1">
+                            <div class="question-text">1. What is the caller's surname?</div>
+                            <div class="form-field">
+                                <input type="text" name="q1" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="2">
+                            <div class="question-text">2. What is the postcode?</div>
+                            <div class="form-field">
+                                <input type="text" name="q2" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="3">
+                            <div class="question-text">3. What is the contact phone number?</div>
+                            <div class="form-field">
+                                <input type="text" name="q3" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="4">
+                            <div class="question-text">4. How many people will attend the event?</div>
+                            <div class="options">
+                                <label class="option">
+                                    <input type="radio" name="q4" value="a"> A) 20
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q4" value="b"> B) 25
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q4" value="c"> C) 30
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="5">
+                            <div class="question-text">5. What type of room is required?</div>
+                            <div class="form-field">
+                                <input type="text" name="q5" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="6">
+                            <div class="question-text">6. Check-in date:</div>
+                            <div class="form-field">
+                                <input type="text" name="q6" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="7">
+                            <div class="question-text">7. Check-out date:</div>
+                            <div class="form-field">
+                                <input type="text" name="q7" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="8">
+                            <div class="question-text">8. Special requirement: vegetarian ________</div>
+                            <div class="form-field">
+                                <input type="text" name="q8" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="9">
+                            <div class="question-text">9. Payment will be made by:</div>
+                            <div class="options">
+                                <label class="option">
+                                    <input type="radio" name="q9" value="a"> A) Cash
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q9" value="b"> B) Credit card
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q9" value="c"> C) Bank transfer
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="10">
+                            <div class="question-text">10. Email address for confirmation:</div>
+                            <div class="form-field">
+                                <input type="text" name="q10" placeholder="Your answer...">
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 2:
+                    // Section 2 Questions (11-20)
+                    html = `
+                        <div class="question" data-question-id="11">
+                            <div class="question-text">11. The new library will open on ________ (date).</div>
+                            <div class="form-field">
+                                <input type="text" name="q11" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="12">
+                            <div class="question-text">12. The children's area is located on the ________ floor.</div>
+                            <div class="form-field">
+                                <input type="text" name="q12" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="13">
+                            <div class="question-text">13. Borrowers can keep books for ________ weeks.</div>
+                            <div class="form-field">
+                                <input type="text" name="q13" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="14">
+                            <div class="question-text">14. Which service is free of charge?</div>
+                            <div class="options">
+                                <label class="option">
+                                    <input type="radio" name="q14" value="a"> A) Photocopying
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q14" value="b"> B) Internet access
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q14" value="c"> C) Printing
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="15">
+                            <div class="question-text">15. Lost property is kept at the ________ desk.</div>
+                            <div class="form-field">
+                                <input type="text" name="q15" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="16">
+                            <div class="question-text">16. Which transport goes directly to the library?</div>
+                            <div class="options">
+                                <label class="option">
+                                    <input type="radio" name="q16" value="a"> A) Bus 25
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q16" value="b"> B) Bus 36
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q16" value="c"> C) Train line
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="17">
+                            <div class="question-text">17. Parking is available for ________ cars.</div>
+                            <div class="form-field">
+                                <input type="text" name="q17" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="18">
+                            <div class="question-text">18. Evening classes will start at ________ pm.</div>
+                            <div class="form-field">
+                                <input type="text" name="q18" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="19">
+                            <div class="question-text">19. A lecture on local history will be given by Professor ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q19" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="20">
+                            <div class="question-text">20. The café is open from ________ to ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q20" placeholder="Your answer...">
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 3:
+                    // Section 3 Questions (21-30)
+                    html = `
+                        <div class="question" data-question-id="21">
+                            <div class="question-text">21. What is the main topic of the group project?</div>
+                            <div class="options">
+                                <label class="option">
+                                    <input type="radio" name="q21" value="a"> A) Renewable energy
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q21" value="b"> B) Water pollution
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q21" value="c"> C) Urban transport
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="22">
+                            <div class="question-text">22. The tutor suggests they focus on ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q22" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="23">
+                            <div class="question-text">23. Which student will prepare the introduction?</div>
+                            <div class="options">
+                                <label class="option">
+                                    <input type="radio" name="q23" value="a"> A) John
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q23" value="b"> B) Maria
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q23" value="c"> C) Ahmed
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="24">
+                            <div class="question-text">24. Who will be responsible for the graphs?</div>
+                            <div class="form-field">
+                                <input type="text" name="q24" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="25">
+                            <div class="question-text">25. The deadline for the first draft is ________</div>
+                            <div class="form-field">
+                                <input type="text" name="q25" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="26">
+                            <div class="question-text">26. The presentation should last ________ minutes.</div>
+                            <div class="form-field">
+                                <input type="text" name="q26" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="27">
+                            <div class="question-text">27. The group must include at least ________ references.</div>
+                            <div class="form-field">
+                                <input type="text" name="q27" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="28">
+                            <div class="question-text">28. The recommended textbook is written by Professor ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q28" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="29">
+                            <div class="question-text">29. What is the maximum word limit for the report?</div>
+                            <div class="options">
+                                <label class="option">
+                                    <input type="radio" name="q29" value="a"> A) 2000
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q29" value="b"> B) 2500
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q29" value="c"> C) 3000
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="30">
+                            <div class="question-text">30. The tutor emphasizes the importance of ________</div>
+                            <div class="form-field">
+                                <input type="text" name="q30" placeholder="Your answer...">
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 4:
+                    // Section 4 Questions (31-40)
+                    html = `
+                        <div class="question" data-question-id="31">
+                            <div class="question-text">31. The lecture topic is the migration of ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q31" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="32">
+                            <div class="question-text">32. One main reason for migration is ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q32" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="33">
+                            <div class="question-text">33. The species travels approximately ________ km each year.</div>
+                            <div class="form-field">
+                                <input type="text" name="q33" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="34">
+                            <div class="question-text">34. Migration usually begins in the ________ season.</div>
+                            <div class="form-field">
+                                <input type="text" name="q34" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="35">
+                            <div class="question-text">35. The journey is often dangerous due to ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q35" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="36">
+                            <div class="question-text">36. The lecture mentions that tracking devices are attached to the animals' ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q36" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="37">
+                            <div class="question-text">37. The collected data helps scientists to understand ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q37" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="38">
+                            <div class="question-text">38. One unexpected finding was that some animals change their ________ during migration.</div>
+                            <div class="form-field">
+                                <input type="text" name="q38" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="39">
+                            <div class="question-text">39. Climate change has had an impact on ________.</div>
+                            <div class="form-field">
+                                <input type="text" name="q39" placeholder="Your answer...">
+                            </div>
+                        </div>
+                        
+                        <div class="question" data-question-id="40">
+                            <div class="question-text">40. The professor concludes that protecting ________ is essential for survival.</div>
+                            <div class="form-field">
+                                <input type="text" name="q40" placeholder="Your answer...">
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            return html;
+        }
+        
+        // Go to previous section
+        function goToPrevSection() {
+            if (currentSection > 1) {
+                switchSection(currentSection - 1);
+            }
+        }
+        
+        // Go to next section
+        function goToNextSection() {
+            if (currentSection < 4) {
+                switchSection(currentSection + 1);
+            }
+        }
+        
+        // Show confirmation modal
+        function showConfirmationModal() {
+            confirmationModal.style.display = 'flex';
+        }
+        
+        // Hide confirmation modal
+        function hideConfirmationModal() {
+            confirmationModal.style.display = 'none';
+        }
+        
+        // Submit exam
+        function submitExam() {
+            // Stop camera stream
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+            }
+            
+            // Stop audio
+            audio.pause();
+            
+            // Stop countdown
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            // Here would be your code to send answers to the server
+            alert('Your answers have been successfully submitted! Results are being calculated...');
+            
+            // Redirect to main page
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 2000);
+        }
+        
+        // Security measures
+        function enableSecurity() {
+            // Prevent right-click and multiple selection
+            document.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+            });
+            
+            // Prevent selection
+            document.addEventListener('selectstart', (e) => {
+                e.preventDefault();
+            });
+            
+            // Prevent copying
+            document.addEventListener('copy', (e) => {
+                e.preventDefault();
+            });
+            
+            // Prevent inspect element
+            document.addEventListener('keydown', (e) => {
+                // F12, Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+U
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'C') || 
+                    (e.ctrlKey && e.key === 'U')) {
+                    e.preventDefault();
+                }
+            });
+        }
+                document.addEventListener("DOMContentLoaded", () => {
+  document.body.setAttribute("spellcheck", "false");
+});
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading Exam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --correct: #22c55e;
+            --incorrect: #ef4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.light-theme {
+            --dark: #f1f5f9;
+            --darker: #e2e8f0;
+            --card-bg: #ffffff;
+            --border: #cbd5e1;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .light-theme header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .light-theme .logo {
+            color: var(--dark);
+        }
+
+        .exam-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .timer {
+            background: rgba(239, 68, 68, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer i {
+            color: var(--danger);
+        }
+
+        .camera-feed-header {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+        }
+
+        .camera-feed-header video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .theme-toggle {
+            background: rgba(37, 99, 235, 0.15);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(37, 99, 235, 0.25);
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: calc(100vh - 180px);
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Exam Layout */
+        .exam-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .exam-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Passage Section */
+        .passage-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            height: 600px;
+            overflow-y: auto;
+        }
+
+        .light-theme .passage-section {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .passage-content {
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .passage-content p {
+            margin-bottom: 20px;
+        }
+
+        /* Questions Section */
+        .questions-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            height: 600px;
+            overflow-y: auto;
+        }
+
+        .light-theme .questions-section {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.5);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .light-theme .option {
+            background: rgba(241, 245, 249, 0.5);
+        }
+
+        .option:hover {
+            background: rgba(37, 99, 235, 0.2);
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(29, 78, 216, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:disabled {
+            background: rgba(148, 163, 184, 0.5);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text-secondary);
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 16px;
+            margin-top: 40px;
+        }
+
+        .light-theme footer {
+            background: rgba(255, 255, 255, 0.9);
+            color: #475569;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        /* Section Tabs */
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-tab {
+            padding: 12px 20px;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text);
+        }
+
+        .light-theme .section-tab {
+            background: rgba(241, 245, 249, 0.7);
+        }
+
+        .section-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .light-theme .modal {
+            background: white;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .modal-text {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        /* Question Types */
+        .matching-headings, .matching-features, .matching-sentence-endings {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .matching-item {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .short-answer input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text);
+        }
+
+        .light-theme .short-answer input {
+            background: rgba(241, 245, 249, 0.7);
+            color: #1e293b;
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            background: rgba(148, 163, 184, 0.2);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.answered {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        .progress-dot.current {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.5);
+        }
+
+        .progress-dot:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .exam-info {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .matching-headings, .matching-features, .matching-sentence-endings {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-indicator {
+                gap: 5px;
+            }
+            
+            .progress-dot {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+        }
+
+        /* Highlight styles */
+        .highlight {
+            background-color: rgba(255, 255, 0, 0.3);
+            padding: 2px 1px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .highlight.yellow { background-color: rgba(255, 255, 0, 0.3); }
+        .highlight.green { background-color: rgba(0, 255, 0, 0.3); }
+        .highlight.blue { background-color: rgba(0, 0, 255, 0.3); }
+        .highlight.pink { background-color: rgba(255, 0, 255, 0.3); }
+        
+        /* Note indicator */
+        .note-indicator {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .note-indicator::after {
+            content: "📝";
+            font-size: 12px;
+            margin-left: 2px;
+            vertical-align: super;
+        }
+        
+        /* Context menu */
+        .context-menu {
+            position: absolute;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            min-width: 150px;
+            display: none;
+        }
+        
+        .light-theme .context-menu {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        
+        .context-menu-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .light-theme .context-menu-item {
+            color: var(--text);
+        }
+        
+        .context-menu-item:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+        
+        .color-options {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            padding: 5px;
+            z-index: 1001;
+        }
+        
+        .light-theme .color-options {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+        
+        .color-option {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin: 5px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .color-option.yellow { background-color: rgba(255, 255, 0, 0.5); }
+        .color-option.green { background-color: rgba(0, 255, 0, 0.5); }
+        .color-option.blue { background-color: rgba(0, 0, 255, 0.5); }
+        .color-option.pink { background-color: rgba(255, 0, 255, 0.5); }
+        
+        /* Note modal */
+        .note-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            width: 350px;
+            max-width: 90%;
+        }
+        
+        .light-theme .note-modal {
+            background: white;
+            border: 1px solid var(--border);
+        }
+        
+        .note-modal textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text);
+            border: 1px solid var(--border);
+            resize: vertical;
+        }
+        
+        .light-theme .note-modal textarea {
+            background: rgba(241, 245, 249, 0.7);
+            color: #1e293b;
+        }
+        
+        .note-modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Note tooltip */
+        .note-tooltip {
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1003;
+            max-width: 250px;
+            display: none;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        /* Question type specific styles */
+        .table-completion, .note-completion, .summary-completion, .diagram-completion {
+            margin: 15px 0;
+        }
+        
+        .table-completion table, .table-completion td, .table-completion th {
+            border: 1px solid var(--border);
+            border-collapse: collapse;
+            padding: 8px;
+        }
+        
+        .table-completion input, .note-completion input, .summary-completion input, .diagram-completion input {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text);
+            margin: 5px 0;
+        }
+        
+        .light-theme .table-completion input, 
+        .light-theme .note-completion input, 
+        .light-theme .summary-completion input, 
+        .light-theme .diagram-completion input {
+            background: rgba(241, 245, 249, 0.7);
+            color: #1e293b;
+        }
+        
+        .flow-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .flow-chart-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .flow-chart-arrow {
+            margin: 0 10px;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>IELTS Exam Platform</span>
+            </div>
+            <div class="exam-info">
+                <div class="timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="exam-timer">60:00</span>
+                </div>
+                <div class="camera-feed-header">
+                    <video id="header-camera" autoplay muted></video>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="section-tabs">
+            <div class="section-tab active" data-section="1">Section 1</div>
+            <div class="section-tab" data-section="2">Section 2</div>
+            <div class="section-tab" data-section="3">Section 3</div>
+        </div>
+        
+        <div class="exam-container">
+            <div class="passage-section">
+                <h3 class="section-title">
+                    <i class="fas fa-book-open"></i>
+                    Reading Passage - Section 1
+                </h3>
+                <div class="passage-content">
+                    <h4>The Decline of Bees and Its Impact</h4>
+                    <p>Bees are among the most important pollinators in the world. They play a vital role in pollinating many of the crops that humans rely on for food. Without bees, many plants would not be able to reproduce, leading to a significant decline in food production.</p>
+                    
+                    <p>However, bee populations have been declining at an alarming rate in recent years. Scientists have identified several factors contributing to this decline, including pesticides, climate change, habitat loss, and disease. While some argue that pesticides are the primary cause, others point to a combination of factors that create a perfect storm threatening bee survival.</p>
+                    
+                    <p>Research shows that neonicotinoid pesticides are particularly harmful to bees, affecting their navigation abilities and immune systems. Climate change has altered flowering times, creating mismatches between when plants bloom and when bees are active. The loss of wildflower habitats has reduced food sources for bees, while diseases and parasites like the Varroa mite have devastated colonies.</p>
+                    
+                    <p>Some scientists are exploring technological solutions to address the pollinator crisis. Robotic bees and drone pollinators are being developed, but these alternatives are not as effective as natural bees. Dr. Smith from the University of Agriculture has studied the effects of pesticides on bees, while other researchers are focusing on breeding disease-resistant bees.</p>
+                    
+                    <p>The decline of bees has serious implications for global food security. Many crops, including fruits, vegetables, and nuts, depend on bee pollination. Without bees, crop yields would decrease significantly, leading to higher food prices and potential shortages.</p>
+                    
+                    <p>Efforts to protect bees include reducing pesticide use, planting wildflowers to restore habitats, and implementing policies that support bee health. However, there is disagreement among scientists about which solutions are most effective. Some believe that immediate action on pesticides is crucial, while others argue for a more comprehensive approach addressing all contributing factors.</p>
+                    
+                    <p>Recent studies continue to show the vital importance of bees for pollination and the ongoing challenges they face. The future of food production may depend on our ability to address the bee decline crisis effectively.</p>
+                </div>
+            </div>
+            
+            <div class="questions-section">
+                <h3 class="section-title">
+                    <i class="fas fa-question-circle"></i>
+                    Questions - Section 1
+                </h3>
+                
+                <div class="questions-list">
+                    <!-- Section 1 Questions (1-13) -->
+                    <div class="question" data-question-id="1" data-section="1">
+                        <div class="question-text">1. Bees are important for pollination.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="true"> True
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="false"> False
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="2" data-section="1">
+                        <div class="question-text">2. All scientists agree that pesticides are the only cause of bee decline.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="true"> True
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="false"> False
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="3" data-section="1">
+                        <div class="question-text">3. Robotic bees have already replaced natural bees in farming.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="true"> True
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="false"> False
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="4" data-section="1">
+                        <div class="question-text">4. Why are bees important?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="a"> A) They produce honey
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="b"> B) They help pollination
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="c"> C) They protect crops
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="d"> D) They clean the air
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="5" data-section="1">
+                        <div class="question-text">5. Which factors cause bee population decline? (Choose two)</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="checkbox" name="q5" value="a"> A) Pollution
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="q5" value="b"> B) Pesticides
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="q5" value="c"> C) Climate change
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="q5" value="d"> D) Lack of flowers
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="6" data-section="1">
+                        <div class="question-text">6. Bees are declining because of ___________.</div>
+                        <div class="short-answer">
+                            <input type="text" name="q6" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="7" data-section="1">
+                        <div class="question-text">7. Main threat to bees → _________</div>
+                        <div class="note-completion">
+                            <input type="text" name="q7" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="8" data-section="1">
+                        <div class="question-text">8. Recent studies show that bees are vital for ________.</div>
+                        <div class="summary-completion">
+                            <input type="text" name="q8" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="9" data-section="1">
+                        <div class="question-text">9. Complete the table:</div>
+                        <div class="table-completion">
+                            <table>
+                                <tr>
+                                    <th>Problem</th>
+                                    <th>Cause</th>
+                                </tr>
+                                <tr>
+                                    <td>Decline in bees</td>
+                                    <td><input type="text" name="q9" placeholder="Your answer..."></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="10" data-section="1">
+                        <div class="question-text">10. Complete the diagram: Flower → Bee → _______ → Fruit</div>
+                        <div class="diagram-completion">
+                            <input type="text" name="q10" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="11" data-section="1">
+                        <div class="question-text">11. Complete the flow chart: Bees visit flowers → transfer pollen → _______</div>
+                        <div class="flow-chart">
+                            <div class="flow-chart-step">
+                                <span>Bees visit flowers</span>
+                                <span class="flow-chart-arrow">→</span>
+                                <span>transfer pollen</span>
+                                <span class="flow-chart-arrow">→</span>
+                                <input type="text" name="q11" placeholder="Your answer...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="12" data-section="1">
+                        <div class="question-text">12. What happens without bees?</div>
+                        <div class="short-answer">
+                            <input type="text" name="q12" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="13" data-section="1">
+                        <div class="question-text">13. Match the following headings to the paragraphs:</div>
+                        <div class="matching-headings">
+                            <div>
+                                <div class="matching-item">Paragraph A: Importance of bees</div>
+                            </div>
+                            <div>
+                                <div class="matching-item">
+                                    <select name="q13">
+                                        <option value="">Select</option>
+                                        <option value="i">i. The role of bees in farming</option>
+                                        <option value="ii">ii. Causes of decline</option>
+                                        <option value="iii">iii. Technological solutions</option>
+                                        <option value="iv">iv. Impact on food security</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 2 Questions (14-27) -->
+                    <div class="question" data-question-id="14" data-section="2">
+                        <div class="question-text">14. Which paragraph mentions climate change?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q14" value="a"> Paragraph A
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q14" value="b"> Paragraph B
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q14" value="c"> Paragraph C
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q14" value="d"> Paragraph D
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="15" data-section="2">
+                        <div class="question-text">15. Match the following:</div>
+                        <div class="matching-features">
+                            <div>
+                                <div class="matching-item">Scientists</div>
+                            </div>
+                            <div>
+                                <div class="matching-item">
+                                    <select name="q15">
+                                        <option value="">Select</option>
+                                        <option value="a">developing alternatives</option>
+                                        <option value="b">studying pesticide effects</option>
+                                        <option value="c">focusing on habitat restoration</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="16" data-section="2">
+                        <div class="question-text">16. Match the sentence endings:</div>
+                        <div class="matching-sentence-endings">
+                            <div>
+                                <div class="matching-item">Bees are declining because...</div>
+                            </div>
+                            <div>
+                                <div class="matching-item">
+                                    <select name="q16">
+                                        <option value="">Select</option>
+                                        <option value="a">of pesticides and climate change</option>
+                                        <option value="b">they are not important for pollination</option>
+                                        <option value="c">of increased honey production</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="17" data-section="2">
+                        <div class="question-text">17. Match the researchers with their work:</div>
+                        <div class="matching-features">
+                            <div>
+                                <div class="matching-item">Dr. Smith</div>
+                            </div>
+                            <div>
+                                <div class="matching-item">
+                                    <select name="q17">
+                                        <option value="">Select</option>
+                                        <option value="a">Studied effect of pesticides</option>
+                                        <option value="b">Developed robotic bees</option>
+                                        <option value="c">Bred disease-resistant bees</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="18" data-section="2">
+                        <div class="question-text">18. The writer believes bees cannot be replaced.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q18" value="yes"> Yes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q18" value="no"> No
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q18" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="19" data-section="2">
+                        <div class="question-text">19. Bee decline has no effect on crops.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q19" value="yes"> Yes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q19" value="no"> No
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q19" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="20" data-section="2">
+                        <div class="question-text">20. Climate change might affect bees.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q20" value="yes"> Yes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q20" value="no"> No
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q20" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="21" data-section="2">
+                        <div class="question-text">21. Which word describes scientists' solution?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q21" value="a"> A) Effective
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q21" value="b"> B) Less effective
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q21" value="c"> C) Same as bees
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="22" data-section="2">
+                        <div class="question-text">22. Alternative methods are not as ________ as bees.</div>
+                        <div class="short-answer">
+                            <input type="text" name="q22" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="23" data-section="2">
+                        <div class="question-text">23. The honeybee plays a ________ role in pollination.</div>
+                        <div class="short-answer">
+                            <input type="text" name="q23" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="24" data-section="2">
+                        <div class="question-text">24. Who is developing alternatives to bees?</div>
+                        <div class="short-answer">
+                            <input type="text" name="q24" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="25" data-section="2">
+                        <div class="question-text">25. What is the best title for the passage?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q25" value="a"> A) Bee honey industry
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q25" value="b"> B) Decline of bees
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q25" value="c"> C) Artificial pollination
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="26" data-section="2">
+                        <div class="question-text">26. Complete the table:</div>
+                        <div class="table-completion">
+                            <table>
+                                <tr>
+                                    <th>Alternative methods</th>
+                                    <th>Effectiveness</th>
+                                </tr>
+                                <tr>
+                                    <td>Robotic bees</td>
+                                    <td><input type="text" name="q26" placeholder="Your answer..."></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="27" data-section="2">
+                        <div class="question-text">27. Complete the flow chart: Problem (bee decline) → _______ → Lower crop yields</div>
+                        <div class="flow-chart">
+                            <div class="flow-chart-step">
+                                <span>Problem (bee decline)</span>
+                                <span class="flow-chart-arrow">→</span>
+                                <input type="text" name="q27" placeholder="Your answer...">
+                                <span class="flow-chart-arrow">→</span>
+                                <span>Lower crop yields</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 3 Questions (28-40) -->
+                    <div class="question" data-question-id="28" data-section="3">
+                        <div class="question-text">28. Complete the diagram: Bee → Pollen → Flower → ______</div>
+                        <div class="diagram-completion">
+                            <input type="text" name="q28" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="29" data-section="3">
+                        <div class="question-text">29. Main study area: ________ of bees</div>
+                        <div class="note-completion">
+                            <input type="text" name="q29" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="30" data-section="3">
+                        <div class="question-text">30. Which paragraph mentions honey?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q30" value="a"> Paragraph A
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q30" value="b"> Paragraph B
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q30" value="c"> Paragraph C
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q30" value="d"> Paragraph D
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="31" data-section="3">
+                        <div class="question-text">31. Without bees, some crops may not grow efficiently.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q31" value="true"> True
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q31" value="false"> False
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q31" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="32" data-section="3">
+                        <div class="question-text">32. What is the writer's attitude?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q32" value="a"> A) Optimistic
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q32" value="b"> B) Concerned
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q32" value="c"> C) Uninterested
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="33" data-section="3">
+                        <div class="question-text">33. What is one cause of bee decline?</div>
+                        <div class="short-answer">
+                            <input type="text" name="q33" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="34" data-section="3">
+                        <div class="question-text">34. The writer suggests humans can fully replace bees.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q34" value="yes"> Yes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q34" value="no"> No
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q34" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="35" data-section="3">
+                        <div class="question-text">35. Bees are more _______ than artificial methods.</div>
+                        <div class="short-answer">
+                            <input type="text" name="q35" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="36" data-section="3">
+                        <div class="question-text">36. Match the cause with its effect:</div>
+                        <div class="matching-features">
+                            <div>
+                                <div class="matching-item">Pesticides</div>
+                            </div>
+                            <div>
+                                <div class="matching-item">
+                                    <select name="q36">
+                                        <option value="">Select</option>
+                                        <option value="a">Bee population decline</option>
+                                        <option value="b">Increased honey production</option>
+                                        <option value="c">Improved pollination</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="37" data-section="3">
+                        <div class="question-text">37. Recent studies show that bee numbers are _______.</div>
+                        <div class="short-answer">
+                            <input type="text" name="q37" placeholder="Your answer...">
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="38" data-section="3">
+                        <div class="question-text">38. What might happen if bees disappear?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q38" value="a"> A) Crops will fail
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q38" value="b"> B) Honey will be cheaper
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q38" value="c"> C) Climate will change
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="39" data-section="3">
+                        <div class="question-text">39. Match the heading to the paragraph:</div>
+                        <div class="matching-headings">
+                            <div>
+                                <div class="matching-item">Paragraph D</div>
+                            </div>
+                            <div>
+                                <div class="matching-item">
+                                    <select name="q39">
+                                        <option value="">Select</option>
+                                        <option value="i">i. Solutions to bee decline</option>
+                                        <option value="ii">ii. Causes of decline</option>
+                                        <option value="iii">iii. Importance of bees</option>
+                                        <option value="iv">iv. Technological alternatives</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question-id="40" data-section="3">
+                        <div class="question-text">40. What is the main topic of the passage?</div>
+                        <div class="short-answer">
+                            <input type="text" name="q40" placeholder="Your answer...">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-secondary" id="prev-btn">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="btn" id="next-btn">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn" id="finish-btn" style="display: none;">
+                        <i class="fas fa-check-circle"></i> Finish Exam
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <!-- 40 circles for 40 questions -->
+            <!-- Will be populated dynamically with JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IELTS Exam Platform. All rights reserved. Secure exam environment.</p>
+            <p>IELTS is a registered trademark of Cambridge University ESOL, British Council and IDP Education Australia.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="confirmation-modal">
+        <div class="modal">
+            <h3 class="modal-title">Finish Exam</h3>
+            <p class="modal-text">Are you sure you want to finish the exam? This action cannot be undone. Your answers will be reviewed and your result will be calculated.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+                <button class="btn" id="modal-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="context-menu">
+        <div class="context-menu-item" id="highlight-option">
+            <i class="fas fa-highlighter"></i> Highlight
+            <div class="color-options" id="color-options">
+                <div class="color-option yellow" data-color="yellow"></div>
+                <div class="color-option green" data-color="green"></div>
+                <div class="color-option blue" data-color="blue"></div>
+                <div class="color-option pink" data-color="pink"></div>
+            </div>
+        </div>
+        <div class="context-menu-item" id="add-note-option">
+            <i class="fas fa-sticky-note"></i> Add Note
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div class="note-modal" id="note-modal">
+        <h3>Add Note</h3>
+        <textarea id="note-text" placeholder="Write your note here..."></textarea>
+        <div class="note-modal-buttons">
+            <button class="btn btn-secondary" id="note-cancel">Cancel</button>
+            <button class="btn" id="note-save">Save</button>
+        </div>
+    </div>
+
+    <!-- Note Tooltip -->
+    <div class="note-tooltip" id="note-tooltip"></div>
+<script>
+// === Sadə “inspektor” qarşısını alma cəhdləri (tam zəmanət YOXDUR) ===
+
+// 1) Sağ klik menyusunu bağla
+document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
+
+// 2) Məşhur qısayolları blokla
+document.addEventListener('keydown', function (e) {
+  // F12
+  if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
+
+  // Ctrl+Shift+I/J/C/K (Chrome devtools, konsol, və s.)
+  if (e.ctrlKey && e.shiftKey && ['I','J','C','K'].includes(e.key.toUpperCase())) {
+    e.preventDefault(); return false;
+  }
+
+  // Ctrl+U (view source), Ctrl+S (save)
+  if (e.ctrlKey && ['U','S'].includes(e.key.toUpperCase())) {
+    e.preventDefault(); return false;
+  }
+}, { passive: false });
+
+// 3) DevTools açıqdırmı? (ölçü fərqi ilə təxmini yoxlama)
+function isDevtoolsSizeHeuristic() {
+  const dw = Math.abs(window.outerWidth - window.innerWidth);
+  const dh = Math.abs(window.outerHeight - window.innerHeight);
+  return dw > 160 || dh > 160; // yan panel və ya alt panel fərqi
+}
+
+</script>
+    <script>
+        // ================= Main Exam Functions =================
+        let examTime = 60 * 60; // 60 minutes
+        let currentSection = 1;
+        let cameraStream = null;
+        let answeredQuestions = new Set();
+        let totalQuestions = 40;
+
+        const examTimer = document.getElementById('exam-timer');
+        const headerCamera = document.getElementById('header-camera');
+        const themeToggle = document.getElementById('theme-toggle');
+        const sectionTabs = document.querySelectorAll('.section-tab');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        
+        const confirmationModal = document.getElementById('confirmation-modal');
+        const modalCancel = document.getElementById('modal-cancel');
+        const modalConfirm = document.getElementById('modal-confirm');
+        const progressIndicator = document.querySelector('.progress-indicator');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            startCamera();
+            startTimer();
+            enableSecurity();
+            createProgressIndicator();
+            switchSection(1);
+            filterQuestionsBySection(1);
+
+            themeToggle.addEventListener('click', toggleTheme);
+            sectionTabs.forEach(tab => tab.addEventListener('click', () => {
+                const section = parseInt(tab.dataset.section);
+                switchSection(section);
+                filterQuestionsBySection(section);
+            }));
+            prevBtn.addEventListener('click', goToPrevSection);
+            nextBtn.addEventListener('click', goToNextSection);
+            finishBtn.addEventListener('click', showConfirmationModal);
+            
+            modalCancel.addEventListener('click', hideConfirmationModal);
+            modalConfirm.addEventListener('click', submitExam);
+
+            trackAnswerChanges();
+
+            // Highlight and Note functions
+            initHighlightAndNotes();
+        });
+
+        // ================== Camera ==================
+        async function startCamera() {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+                    audio: false
+                });
+                headerCamera.srcObject = cameraStream;
+            } catch (err) {
+                console.error('Camera error:', err);
+            }
+        }
+
+        // ================== Timer ==================
+        function startTimer() {
+            const timerInterval = setInterval(() => {
+                examTime--;
+                if (examTime <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                    return;
+                }
+                const minutes = Math.floor(examTime / 60);
+                const seconds = examTime % 60;
+                examTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                if (examTime <= 300) examTimer.style.color = '#ef4444';
+                if (examTime === 60) finishBtn.disabled = false;
+            }, 1000);
+        }
+
+        // ================== Sections ==================
+        function switchSection(sectionNumber) {
+            currentSection = parseInt(sectionNumber);
+            sectionTabs.forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.section == sectionNumber);
+            });
+            prevBtn.style.visibility = currentSection === 1 ? 'hidden' : 'visible';
+            nextBtn.style.visibility = currentSection === 3 ? 'hidden' : 'visible';
+            finishBtn.style.display = currentSection === 3 ? 'inline-flex' : 'none';
+
+            const passageTitle = document.querySelector('.passage-section .section-title');
+            const passageContent = document.querySelector('.passage-content');
+            const questionsTitle = document.querySelector('.questions-section .section-title');
+            passageTitle.innerHTML = `<i class="fas fa-book-open"></i> Reading Passage - Section ${sectionNumber}`;
+            questionsTitle.innerHTML = `<i class="fas fa-question-circle"></i> Questions - Section ${sectionNumber}`;
+
+            // Update passage content based on section
+            if (sectionNumber == 1) {
+                passageContent.innerHTML = `
+                    <h4>The Decline of Bees and Its Impact</h4>
+                    <p>Bees are among the most important pollinators in the world. They play a vital role in pollinating many of the crops that humans rely on for food. Without bees, many plants would not be able to reproduce, leading to a significant decline in food production.</p>
+                    
+                    <p>However, bee populations have been declining at an alarming rate in recent years. Scientists have identified several factors contributing to this decline, including pesticides, climate change, habitat loss, and disease. While some argue that pesticides are the primary cause, others point to a combination of factors that create a perfect storm threatening bee survival.</p>
+                    
+                    <p>Research shows that neonicotinoid pesticides are particularly harmful to bees, affecting their navigation abilities and immune systems. Climate change has altered flowering times, creating mismatches between when plants bloom and when bees are active. The loss of wildflower habitats has reduced food sources for bees, while diseases and parasites like the Varroa mite have devastated colonies.</p>
+                `;
+            } else if (sectionNumber == 2) {
+                passageContent.innerHTML = `
+                    <h4>Solutions and Future Prospects</h4>
+                    <p>Some scientists are exploring technological solutions to address the pollinator crisis. Robotic bees and drone pollinators are being developed, but these alternatives are not as effective as natural bees. Dr. Smith from the University of Agriculture has studied the effects of pesticides on bees, while other researchers are focusing on breeding disease-resistant bees.</p>
+                    
+                    <p>The decline of bees has serious implications for global food security. Many crops, including fruits, vegetables, and nuts, depend on bee pollination. Without bees, crop yields would decrease significantly, leading to higher food prices and potential shortages.</p>
+                `;
+            } else {
+                passageContent.innerHTML = `
+                    <h4>Conclusion and Policy Implications</h4>
+                    <p>Efforts to protect bees include reducing pesticide use, planting wildflowers to restore habitats, and implementing policies that support bee health. However, there is disagreement among scientists about which solutions are most effective. Some believe that immediate action on pesticides is crucial, while others argue for a more comprehensive approach addressing all contributing factors.</p>
+                    
+                    <p>Recent studies continue to show the vital importance of bees for pollination and the ongoing challenges they face. The future of food production may depend on our ability to address the bee decline crisis effectively.</p>
+                `;
+            }
+        }
+        
+        function goToPrevSection() { 
+            if (currentSection > 1) {
+                switchSection(currentSection - 1); 
+                filterQuestionsBySection(currentSection - 1);
+            }
+        }
+        
+        function goToNextSection() { 
+            if (currentSection < 3) {
+                switchSection(currentSection + 1); 
+                filterQuestionsBySection(currentSection + 1);
+            }
+        }
+        
+        function filterQuestionsBySection(sectionNumber) {
+            const questions = document.querySelectorAll('.question');
+            questions.forEach(question => {
+                const questionSection = parseInt(question.getAttribute('data-section'));
+                if (questionSection === sectionNumber) {
+                    question.style.display = 'block';
+                } else {
+                    question.style.display = 'none';
+                }
+            });
+        }
+
+        // ================== Exam Modal ==================
+        function showConfirmationModal() { 
+            confirmationModal.style.display = 'flex'; 
+        }
+        
+        function hideConfirmationModal() { 
+            confirmationModal.style.display = 'none'; 
+        }
+        
+        function submitExam() {
+            if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+            alert('Answers submitted!');
+            setTimeout(() => window.location.href = 'dashboard.html', 2000);
+        }
+
+        // ================== Theme ==================
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            themeToggle.innerHTML = document.body.classList.contains('light-theme')
+                ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        }
+
+        // ================== Security ==================
+        function enableSecurity() {
+            document.addEventListener('contextmenu', (e) => {
+                if (!e.target.closest('.passage-content')) e.preventDefault();
+            });
+            document.addEventListener('selectstart', (e) => {
+                if (!e.target.closest('.passage-content')) e.preventDefault();
+            });
+            document.addEventListener('copy', (e) => {
+                if (!e.target.closest('.passage-content')) e.preventDefault();
+            });
+        }
+
+        // ================== Progress ==================
+        function createProgressIndicator() {
+            for (let i = 1; i <= totalQuestions; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                dot.textContent = i;
+                dot.dataset.questionId = i;
+                dot.addEventListener('click', () => scrollToQuestion(i));
+                progressIndicator.appendChild(dot);
+            }
+        }
+        
+        function scrollToQuestion(id) {
+            const el = document.querySelector(`[data-question-id="${id}"]`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                document.querySelectorAll('.progress-dot').forEach(dot => dot.classList.remove('current'));
+                document.querySelector(`.progress-dot[data-question-id="${id}"]`).classList.add('current');
+            }
+        }
+        
+        function trackAnswerChanges() {
+            document.querySelectorAll('input, select').forEach(el => {
+                el.addEventListener('change', (e) => {
+                    const q = e.target.closest('.question');
+                    if (!q) return;
+                    answeredQuestions.add(parseInt(q.dataset.questionId));
+                    updateProgressIndicator();
+                });
+            });
+        }
+        
+        function updateProgressIndicator() {
+            document.querySelectorAll('.progress-dot').forEach(dot => {
+                const id = parseInt(dot.dataset.questionId);
+                dot.classList.toggle('answered', answeredQuestions.has(id));
+            });
+            if (answeredQuestions.size >= totalQuestions) finishBtn.disabled = false;
+        }
+
+        // ================== Highlight & Notes ==================
+        function initHighlightAndNotes() {
+            const passageContent = document.querySelector('.passage-content');
+            const contextMenu = document.getElementById('context-menu');
+            const colorOptions = document.getElementById('color-options');
+            const noteModal = document.getElementById('note-modal');
+            const noteText = document.getElementById('note-text');
+            const noteCancel = document.getElementById('note-cancel');
+            const noteSave = document.getElementById('note-save');
+            const noteTooltip = document.getElementById('note-tooltip');
+            const highlightOption = document.getElementById('highlight-option');
+            const addNoteOption = document.getElementById('add-note-option');
+
+            let currentSelection = null;
+            let selectedColor = 'yellow';
+
+            passageContent.addEventListener('mouseup', () => {
+                const selection = window.getSelection();
+                if (selection.toString().trim().length > 0) {
+                    currentSelection = { text: selection.toString(), range: selection.getRangeAt(0) };
+                } else currentSelection = null;
+            });
+
+            passageContent.addEventListener('contextmenu', (e) => {
+                if (currentSelection) {
+                    e.preventDefault();
+                    contextMenu.style.display = 'block';
+                    contextMenu.style.left = e.pageX + 'px';
+                    contextMenu.style.top = e.pageY + 'px';
+                }
+            });
+
+            highlightOption.addEventListener('click', () => {
+                colorOptions.style.display = colorOptions.style.display === 'block' ? 'none' : 'block';
+            });
+
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    selectedColor = this.getAttribute('data-color');
+                    highlightSelection(selectedColor);
+                    contextMenu.style.display = 'none';
+                    colorOptions.style.display = 'none';
+                });
+            });
+
+            addNoteOption.addEventListener('click', () => {
+                contextMenu.style.display = 'none';
+                noteModal.style.display = 'block';
+            });
+            
+            noteCancel.addEventListener('click', () => { 
+                noteModal.style.display = 'none'; 
+                noteText.value = ''; 
+            });
+            
+            noteSave.addEventListener('click', () => {
+                const noteContent = noteText.value.trim();
+                if (noteContent) {
+                    addNoteToSelection(noteContent);
+                    noteModal.style.display = 'none';
+                    noteText.value = '';
+                }
+            });
+
+            function highlightSelection(color) {
+                if (currentSelection) {
+                    const span = document.createElement('span');
+                    span.className = `highlight ${color}`;
+                    try { 
+                        currentSelection.range.surroundContents(span); 
+                    } catch { 
+                        alert("Selection is too complex. Please select a smaller portion."); 
+                    }
+                }
+            }
+            
+            function addNoteToSelection(noteContent) {
+                if (currentSelection) {
+                    const span = document.createElement('span');
+                    span.className = `highlight ${selectedColor} note-indicator`;
+                    span.setAttribute('data-note', noteContent);
+                    try { 
+                        currentSelection.range.surroundContents(span); 
+                    } catch { 
+                        alert("Selection is too complex. Please select a smaller portion."); 
+                        return; 
+                    }
+
+                    span.addEventListener('mouseenter', (e) => {
+                        noteTooltip.textContent = noteContent;
+                        noteTooltip.style.display = 'block';
+                        noteTooltip.style.left = e.pageX + 'px';
+                        noteTooltip.style.top = (e.pageY - 40) + 'px';
+                    });
+                    
+                    span.addEventListener('mouseleave', () => noteTooltip.style.display = 'none');
+                }
+            }
+
+            document.addEventListener('click', (e) => {
+                if (!contextMenu.contains(e.target)) {
+                    contextMenu.style.display = 'none';
+                    colorOptions.style.display = 'none';
+                }
+            });
+        }
+
+                document.addEventListener("DOMContentLoaded", () => {
+  document.body.setAttribute("spellcheck", "false");
+});
+    </script>
+</body>
+</html>
